@@ -311,7 +311,7 @@
 <body data-theme="cream" class="pb-32 selection:bg-blue-100">
 
   <!-- Gentle Top Reminder / Status Bar -->
-  <div class="max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+  <div class="max-w-5xl mx-auto px-3.5 sm:px-5 pb-2 flex items-center justify-between gap-2" style="padding-top: max(14px, env(safe-area-inset-top));">
     <div class="flex items-center gap-2.5">
       <div class="w-10 h-10 rounded-2xl neu-card-sm flex items-center justify-center">
         <span class="text-lg">🌙</span>
@@ -344,7 +344,7 @@
   </div>
 
   <!-- Main Content Container -->
-  <main id="appMain" class="max-w-5xl mx-auto px-4 pt-1 space-y-5">
+  <main id="appMain" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-1 space-y-4 sm:space-y-5">
     <!-- Dynamic Views Rendered Here -->
   </main>
 
@@ -1063,7 +1063,7 @@
     function renderDock() {
       const bar = document.getElementById('dockBar');
       bar.innerHTML = NAV_ITEMS.map(item => `
-        <button onclick="switchTab('${item.id}')" class="dock-item ${activeTab === item.id ? 'active' : ''} flex flex-col items-center justify-center rounded-2xl px-2 py-1.5 min-w-[56px] sm:min-w-[70px] shrink-0">
+        <button onclick="switchTab('${item.id}')" class="dock-item ${activeTab === item.id ? 'active' : ''} flex flex-col items-center justify-center rounded-2xl px-2 py-1.5 min-w-[52px] sm:min-w-[72px] shrink-0">
           <i data-lucide="${item.icon}" class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5"></i>
           <span class="text-[10px] sm:text-xs font-bold leading-tight whitespace-nowrap">${item.label}</span>
         </button>
@@ -1173,30 +1173,34 @@
       }).join('');
 
       return `<div class="view-enter space-y-4">
-        <!-- Row 1: Art Card + Clock Card (Matching reference layout!) -->
-        <div class="grid grid-cols-12 gap-4">
-          <div class="col-span-5 sm:col-span-4 neu-card p-2.5 overflow-hidden">
-            <img src="${IMG_MOUNTAIN}" alt="لوحة باستيل هادئة" class="w-full h-36 sm:h-44 object-cover object-top rounded-[20px]" />
+        <!-- Row 1: Art Card + Clock Card + Full-Width Week Strip -->
+        <div class="grid grid-cols-12 gap-3 sm:gap-4">
+          <div class="col-span-5 sm:col-span-4 neu-card p-2 overflow-hidden">
+            <img src="${IMG_MOUNTAIN}" alt="لوحة باستيل هادئة" class="w-full h-32 sm:h-44 object-cover object-top rounded-[20px]" />
           </div>
           <div class="col-span-7 sm:col-span-8 flex flex-col gap-3">
             <!-- Digital Clock Widget -->
-            <div class="neu-card p-3.5 sm:p-4 flex flex-col items-center justify-center flex-1">
-              <div class="w-full max-w-[230px] rounded-2xl bg-[var(--pink-soft)] py-2 px-4 text-center shadow-inner">
+            <div class="neu-card p-3 sm:p-4 flex flex-col items-center justify-center flex-1">
+              <div class="w-full max-w-[230px] rounded-2xl bg-[var(--pink-soft)] py-2 px-3 text-center shadow-inner">
                 <div id="liveClock" class="font-display font-extrabold text-3xl sm:text-4xl tracking-wider text-[#3F4550]">22:03</div>
               </div>
-              <p class="text-xs font-semibold text-[var(--muted)] mt-2">${formatArabicDate(activeDate)}</p>
+              <p class="text-[11px] sm:text-xs font-semibold text-[var(--muted)] mt-2 text-center">${formatArabicDate(activeDate)}</p>
             </div>
-            <!-- Week Strip Widget -->
-            <div class="neu-card-sm px-2.5 py-2 flex items-center justify-around">
+            <!-- Week Strip Widget (desktop inline) -->
+            <div class="hidden sm:flex neu-card-sm px-3 py-2 items-center justify-around">
               ${weekStrip}
             </div>
+          </div>
+          <!-- Week Strip Widget (mobile full-width roomy!) -->
+          <div class="col-span-12 sm:hidden neu-card-sm px-2 py-2.5 flex items-center justify-around">
+            ${weekStrip}
           </div>
         </div>
 
         <!-- Row 2: Toyear Counter + Water Mini Widget + Dreamy Sky Mood Card -->
-        <div class="grid grid-cols-12 gap-3.5">
+        <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-3.5">
           <!-- Day of Year & Month Widget -->
-          <div class="col-span-4 sm:col-span-3 neu-card p-3 flex flex-col items-center justify-between text-center">
+          <div class="col-span-1 sm:col-span-3 neu-card p-3.5 flex flex-col items-center justify-between text-center">
             <span class="text-xs font-bold text-[var(--muted)]">عام 2027</span>
             <div class="w-full py-2.5 my-1 rounded-2xl space-y-1" style="background: linear-gradient(180deg, var(--blue-soft), var(--pink-soft));">
               <div class="inline-block px-3 py-0.5 rounded-full bg-[var(--blue)] text-white font-display font-extrabold text-lg">${dayNum}</div>
@@ -1207,7 +1211,7 @@
           </div>
 
           <!-- Mini Drink Water Widget (Tap droplet to log +1 cup!) -->
-          <div class="col-span-4 sm:col-span-3 neu-card p-3 flex flex-col items-center justify-between text-center">
+          <div class="col-span-1 sm:col-span-3 neu-card p-3.5 flex flex-col items-center justify-between text-center">
             <div class="w-full flex items-center justify-between">
               <span class="text-[11px] font-bold text-[var(--text)]">شرب الماء</span>
               <button onclick="activeTab='health';healthSubTab='water';renderApp();" class="text-[10px] text-[var(--blue-strong)] font-bold" title="فتح الكوب الكامل">↗</button>
@@ -1223,7 +1227,7 @@
           </div>
 
           <!-- Welcome / Sky Card -->
-          <div class="col-span-4 sm:col-span-6 neu-card p-3 flex flex-col justify-between overflow-hidden">
+          <div class="col-span-2 sm:col-span-6 neu-card p-3.5 flex flex-col justify-between overflow-hidden">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <div>
                 <h2 class="font-display font-bold text-xs sm:text-base">مساحتكِ الهادئة، ${esc(state.settings.name)}</h2>
@@ -1245,11 +1249,11 @@
               </div>
               <span class="neu-pill px-2.5 py-1 text-xs font-extrabold text-[var(--blue-strong)]">${habitPct}%</span>
             </div>
-            <div class="grid grid-cols-12 gap-2 items-center">
-              <div class="col-span-5 flex flex-col items-center">
+            <div class="flex flex-col sm:grid sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-5 flex flex-col items-center">
                 ${renderBloomingFlowerSVG(habitsDoneCount, habitsTotal)}
               </div>
-              <div class="col-span-7 space-y-1.5 max-h-40 overflow-y-auto no-scrollbar">
+              <div class="w-full sm:col-span-7 space-y-1.5 sm:max-h-44 overflow-y-auto no-scrollbar">
                 ${state.habits.map(h => {
                   const done = log.habitsDone.includes(h.id);
                   return `<button onclick="toggleHabit('${h.id}')" class="w-full flex items-center gap-2 p-1.5 rounded-xl text-right transition-all ${done ? 'bg-[var(--sage-soft)]/70' : 'hover:bg-[var(--surface-alt)]/60'}">
