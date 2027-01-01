@@ -1,0 +1,10 @@
+{
+  "name": "بلانر 2027 الشخصي",
+  "short_name": "بلانر 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EFF1EC",
+  "theme_color": "#EFF1EC",
+  "dir": "rtl",
+  "lang": "ar"
+}
